@@ -14,7 +14,7 @@ RUN apt-get install --yes --no-install-recommends python3 python-is-python3 pyth
 # Copying boot scripts                                                                                                                                                                                                                                                                                                   
 COPY docker_scripts /docker
 
-RUN pip3 install itis-dakota osparc_filecomms --upgrade
+RUN pip3 install itis-dakota==6.24.7 osparc_filecomms --upgrade
 
 USER osparcuser
 
