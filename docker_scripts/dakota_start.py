@@ -176,7 +176,7 @@ class DakotaService:
     def start_dakota(self, dakota_conf, output_dir):
         dakota_restart_path = output_dir / "dakota.rst"
         with working_directory(output_dir):
-            callbacks = {"model": self.model_callback}
+            callbacks = {"osparc_model": self.model_callback}
             study = dakenv.study(
                 callbacks=callbacks,
                 input_string=dakota_conf,

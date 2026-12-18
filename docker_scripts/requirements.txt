@@ -1,4 +1,4 @@
-itis-dakota
+itis-dakota==6.24.7
 osparc-filecomms
 pydantic
 pydantic-settings==2.5.2

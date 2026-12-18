@@ -17,6 +17,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+TIMEOUT_SECONDS = 300
+
 
 def main():
     logger.info("Started validation client")
@@ -47,7 +49,7 @@ def main():
         shutil.copyfile(dakota_rst_path, client_output_path / "dakota.rst")
         model_string = '"dummy_model"'
     else:
-        model_string = '"model"'
+        model_string = '"osparc_model"'
 
     dakota_in_template_path = this_dir / "dakota.in.template"
 
@@ -65,11 +67,17 @@ def main():
         dakota_in2
     )
 
+    deadline = time.monotonic() + TIMEOUT_SECONDS
+
     while not os.path.exists(dak_opt_path):
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"Timed out waiting for {dak_opt_path}")
         logger.info(f"Waiting for dak.opt at {dak_opt_path}")
-        time.sleep(0.1)
+        time.sleep(1.0)
 
     while len(pandas.read_csv(dak_opt_path).index) == 0:
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"Timed out waiting for data in {dak_opt_path}")
         logger.info(f"Waiting for dak.opt at {dak_opt_path} not empty")
         time.sleep(1.0)
 
